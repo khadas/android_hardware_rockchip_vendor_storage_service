@@ -1,0 +1,14 @@
+hal_attribute(vendorstorage)
+hal_attribute_service(hal_vendorstorage, hal_vendorstorage_service)
+
+binder_call(hal_vendorstorage_client, hal_vendorstorage_server)
+binder_call(hal_vendorstorage_server, hal_vendorstorage_client)
+
+neverallow {
+    domain
+    -hwservicemanager
+    -servicemanager
+    -vndservicemanager
+    -hal_vendorstorage_client
+    -hal_sensors_server
+} hal_vendorstorage_server:binder { call transfer };

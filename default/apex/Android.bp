@@ -1,0 +1,34 @@
+apex_key {
+    name: "com.rockchip.hardware.vendorstorages.key",
+    public_key: "com.rockchip.hardware.vendorstorages.avbpubkey",
+    private_key: "com.rockchip.hardware.vendorstorages.pem",
+}
+
+genrule {
+    name: "com.rockchip.hardware.vendorstorages.rc-gen",
+    srcs: [":vendorstorages-rockchip.rc"],
+    out: ["com.rockchip.hardware.vendorstorages.rc"],
+    cmd: "sed -E 's/\\/vendor/\\/apex\\/com.rockchip.hardware.vendorstorages/' $(in) > $(out)",
+}
+
+prebuilt_etc {
+    name: "com.rockchip.hardware.vendorstorages.rc",
+    src: ":com.rockchip.hardware.vendorstorages.rc-gen",
+    installable: false,
+}
+
+// Default vendor APEX for rockchip.aidl.vendorstorage-service.
+// Custom implementations may use override_apex based on this APEX.
+apex {
+    name: "com.rockchip.hardware.vendorstorages",
+    manifest: "apex_manifest.json",
+    key: "com.rockchip.hardware.vendorstorages.key",
+    file_contexts: "file_contexts",
+    use_vndk_as_stable: true,
+    updatable: false,
+    // Install the apex in /vendor/apex
+    soc_specific: true,
+    binaries: ["rockchip.aidl.vendorstorage-service"],
+    prebuilts: ["com.rockchip.hardware.vendorstorages.rc"],
+    vintf_fragments: [":vendorstorages-rockchip.xml"],
+}

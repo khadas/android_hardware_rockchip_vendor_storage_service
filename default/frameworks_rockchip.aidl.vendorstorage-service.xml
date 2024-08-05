@@ -1,0 +1,10 @@
+<compatibility-matrix version="1.0" type="framework">
+    <hal format="aidl" optional="false">
+        <name>rockchip.aidl.vendorstorage</name>
+        <version>1</version>
+        <interface>
+            <name>IVendorStorage</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+</compatibility-matrix>

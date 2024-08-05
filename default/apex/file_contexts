@@ -1,0 +1,5 @@
+(/.*)?							u:object_r:vendor_file:s0
+# Permission XMLs
+/etc/permissions(/.*)?					u:object_r:vendor_configs_file:s0
+# Service binary
+/bin/hw/rockchip.aidl.vendorstorage-service u:object_r:vendor-vendorstorage-default_exec:s0

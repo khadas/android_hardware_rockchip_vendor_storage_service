@@ -1,0 +1,14 @@
+type vendor-vendorstorage-default, domain;
+type vendor-vendorstorage-default_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor-vendorstorage-default)
+
+hal_server_domain(vendor-vendorstorage-default, hal_vendorstorage)
+binder_use(vendor-vendorstorage-default)
+
+hal_client_domain(hal_sensors_default, hal_vendorstorage)
+# !!!DANGEROUS!!!
+# hal_client_domain(shell, hal_vendorstorage)
+
+allow vendor-vendorstorage-default block_device:dir { search };
+allow vendor-vendorstorage-default uboot_block_device:blk_file { getattr open read write };

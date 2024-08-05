@@ -1,0 +1,7 @@
+service vendor.rockchip_aidl_vendorstorage /vendor/bin/hw/rockchip.aidl.vendorstorage-service
+    interface aidl rockchip.aidl.vendorstorage.IVendorStorage/default
+    class hal
+    user root
+    group system
+    disabled
+    oneshot

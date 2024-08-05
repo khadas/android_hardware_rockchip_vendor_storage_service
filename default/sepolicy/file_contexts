@@ -1,0 +1,2 @@
+# 把实际的bin文件和服务绑定到一起
+/vendor/bin/hw/rockchip.aidl.vendorstorage-service u:object_r:vendor-vendorstorage-default_exec:s0

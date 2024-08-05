@@ -1,0 +1,11 @@
+cc_binary {
+    name: "AidlVendorStorageClient",
+    srcs: [
+        "client.cpp",
+    ],
+    shared_libs: [
+        "libbinder_ndk",
+        "libbase",
+        "rockchip.aidl.vendorstorage-V1-ndk",
+    ],
+}
