@@ -60,6 +60,10 @@ namespace aidl::rockchip::aidl::vendorstorage {
       vendorstorage->run(req, resp);
     }
 
+    void runWithCached(const VendorStorageRequest& req, VendorStorageResponse* resp, std::string cachePath) {
+      vendorstorage->runWithCached(req, cachePath, resp);
+    }
+
     // Used as a mechanism to inform the test about data/event callback.
     inline void notify() {
       std::unique_lock<std::mutex> lock(vendorstorage_mtx);
@@ -107,6 +111,8 @@ int main(int argc, char **argv) {
     if (argc < 3) {
         cout << "Usage: " << argv[0] << " r <id> # Read from vendor storage" << endl;
         cout << "Usage: " << argv[0] << " w <id> <data> # Write to vendor storage" << endl;
+        cout << "Usage: " << argv[0] << " rc <id> # Read from vendor storage cached" << endl;
+        cout << "Usage: " << argv[0] << " wc <id> <data> # Write to vendor storage cached" << endl;
         return -1;
     }
     std::string command = argv[1];
@@ -117,6 +123,18 @@ int main(int argc, char **argv) {
         request.cmd = VendorStorageCmd::CMD_READ;
         request.id = std::stoi(argv[2]);
         aidl.run(request, &response);
+        cout << "Read from vendorstorage: " << request.toString() << endl;
+        cout << "Response: " << response.toString() << endl;
+
+        std::string result(response.buf.begin(), response.buf.begin() + response.buf_size);
+        cout << "Read Result: " << result << endl;
+    } else if (command == "rc") {
+        VendorStorageRequest request;
+        VendorStorageResponse response;
+        request.buf_size = 256;
+        request.cmd = VendorStorageCmd::CMD_READ;
+        request.id = std::stoi(argv[2]);
+        aidl.runWithCached(request, &response, "test");
         cout << "Read from vendorstorage: " << request.toString() << endl;
         cout << "Response: " << response.toString() << endl;
 
@@ -134,6 +152,20 @@ int main(int argc, char **argv) {
         request.buf = requestValue;
         request.buf_size = data_len;
         aidl.run(request, &response);
+        cout << "Write to vendorstorage: " << request.toString() << endl;
+        cout << "Response: " << response.toString() << endl;
+    } else if (command == "wc" && argc > 3) {
+        VendorStorageRequest request;
+        VendorStorageResponse response;
+        char *data = argv[3];
+        int data_len = strlen(data);
+        std::vector<uint8_t> requestValue(data, data + data_len);
+
+        request.cmd = VendorStorageCmd::CMD_WRITE;
+        request.id = std::stoi(argv[2]);
+        request.buf = requestValue;
+        request.buf_size = data_len;
+        aidl.runWithCached(request, &response, "test");
         cout << "Write to vendorstorage: " << request.toString() << endl;
         cout << "Response: " << response.toString() << endl;
     }

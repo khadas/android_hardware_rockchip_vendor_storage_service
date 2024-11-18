@@ -18,7 +18,7 @@ cc_binary {
         "service.cpp",
     ],
     shared_libs: [
-        "rockchip.aidl.vendorstorage-V1-ndk",
+        "rockchip.aidl.vendorstorage-V2-ndk",
         "libbase",
         "liblog",
         "libbinder_ndk",

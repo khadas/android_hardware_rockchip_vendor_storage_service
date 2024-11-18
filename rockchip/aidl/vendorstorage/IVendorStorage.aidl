@@ -12,4 +12,5 @@ interface IVendorStorage {
     VendorStorageResponse run(in VendorStorageRequest request);
     void registerCallback(in IVendorStorageRunCallback callback);
     void unregisterCallback(in IVendorStorageRunCallback callback);
+    VendorStorageResponse runWithCached(in VendorStorageRequest request, String cachePath);
 }

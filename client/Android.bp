@@ -6,6 +6,6 @@ cc_binary {
     shared_libs: [
         "libbinder_ndk",
         "libbase",
-        "rockchip.aidl.vendorstorage-V1-ndk",
+        "rockchip.aidl.vendorstorage-V2-ndk",
     ],
 }
