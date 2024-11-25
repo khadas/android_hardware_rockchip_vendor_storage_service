@@ -1,11 +1,34 @@
+cc_defaults {
+    name: "libvendorstorage_service_client_defaults",
+    shared_libs: [
+        "libbinder_ndk",
+        "libbase",
+        "liblog",
+        "rockchip.aidl.vendorstorage-V2-ndk",
+    ],
+}
+
+cc_library {
+    name: "libvendorstorage_service_client",
+    srcs: [
+        "VendorStorageClient.cpp",
+    ],
+    defaults: [
+        "libvendorstorage_service_client_defaults",
+    ],
+    export_include_dirs: ["."],
+    vendor_available: true,
+}
+
 cc_binary {
     name: "AidlVendorStorageClient",
     srcs: [
         "client.cpp",
     ],
-    shared_libs: [
-        "libbinder_ndk",
-        "libbase",
-        "rockchip.aidl.vendorstorage-V2-ndk",
+    static_libs: [
+        "libvendorstorage_service_client",
+    ],
+    defaults: [
+        "libvendorstorage_service_client_defaults",
     ],
 }
