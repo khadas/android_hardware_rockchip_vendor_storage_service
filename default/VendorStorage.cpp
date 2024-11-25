@@ -107,7 +107,7 @@ VendorStorage::VendorStorage() {
         case VendorStorageCmd::CMD_WRITE: {
             // 把返回值给调用者
             std::vector<uint8_t> responseValue(sizeof(int));
-            int fd = open(realPath.c_str(), O_WRONLY | O_CREAT , 0640);
+            int fd = open(realPath.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0640);
             if (fd < 0) {
                 ret = -4;
                 ALOGE("Failed to open %s, %s", realPath.c_str(), strerror(errno));
