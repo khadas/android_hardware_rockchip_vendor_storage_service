@@ -22,6 +22,7 @@ interface IVendorStorage {
   rockchip.aidl.vendorstorage.VendorStorageResponse run(in rockchip.aidl.vendorstorage.VendorStorageRequest request);
   void registerCallback(in rockchip.aidl.vendorstorage.IVendorStorageRunCallback callback);
   void unregisterCallback(in rockchip.aidl.vendorstorage.IVendorStorageRunCallback callback);
+  rockchip.aidl.vendorstorage.VendorStorageResponse runWithCached(in rockchip.aidl.vendorstorage.VendorStorageRequest request, String cachePath);
   const int STATUS_FAILED = 1;
   const int STATUS_SUCCESSFULLY = 2;
 }

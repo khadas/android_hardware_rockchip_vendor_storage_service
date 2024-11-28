@@ -25,6 +25,7 @@ public:
     ::ndk::ScopedAStatus run(const VendorStorageRequest& request, VendorStorageResponse* response) override;
     ::ndk::ScopedAStatus registerCallback(const std::shared_ptr<IVendorStorageRunCallback>& callback) override;
     ::ndk::ScopedAStatus unregisterCallback(const std::shared_ptr<IVendorStorageRunCallback>& callback) override;
+    ::ndk::ScopedAStatus runWithCached(const VendorStorageRequest& request, const std::string& cachePath, VendorStorageResponse* response) override;
 private:
     std::mutex callbacks_lock_;
     std::vector<std::shared_ptr<IVendorStorageRunCallback>> callbacks_;

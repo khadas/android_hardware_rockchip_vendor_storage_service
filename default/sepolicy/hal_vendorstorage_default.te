@@ -12,3 +12,6 @@ hal_client_domain(hal_sensors_default, hal_vendorstorage)
 
 allow vendor-vendorstorage-default block_device:dir { search };
 allow vendor-vendorstorage-default uboot_block_device:blk_file { getattr open read write };
+
+allow vendor-vendorstorage-default vendor_storage_data_file:dir create_dir_perms;
+allow vendor-vendorstorage-default vendor_storage_data_file:file create_file_perms;

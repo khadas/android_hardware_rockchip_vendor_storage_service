@@ -2,7 +2,7 @@
 
 #include <log/log.h>
 #include <vendor_storage.h>
-
+#include <sys/stat.h>
 namespace aidl {
 namespace rockchip {
 namespace aidl {
@@ -81,6 +81,93 @@ VendorStorage::VendorStorage() {
                 ALOGE("Please call CMD_INIT first!");
                 ret = -5;
             }
+            break;
+        }
+        default: break;
+    }
+    if (ret == 0) {
+        return ::ndk::ScopedAStatus::ok();
+    } else {
+        ALOGE("failed to run cmd (ret = %d): %s", ret, request.toString().c_str());
+        return ::ndk::ScopedAStatus::fromExceptionCodeWithMessage(ret, "Error from AIDL HAL");
+    }
+
+}
+
+::ndk::ScopedAStatus VendorStorage::runWithCached(const VendorStorageRequest& request, const std::string& cachePath, VendorStorageResponse* response) {
+    // 会自动生成toString方法
+    // ALOGD("Receive request cmd: %s", request.toString().c_str());
+    int ret = 0;
+    std::string realPath = "/data/vendor/vendorstorage/" + cachePath;
+    mode_t new_umask = 0007;
+    mode_t old_umask = umask(new_umask);
+    ALOGI("Try changing umask from %04o to %04o", old_umask, new_umask);
+
+    switch (request.cmd) {
+        case VendorStorageCmd::CMD_WRITE: {
+            // 把返回值给调用者
+            std::vector<uint8_t> responseValue(sizeof(int));
+            int fd = open(realPath.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0640);
+            if (fd < 0) {
+                ret = -4;
+                ALOGE("Failed to open %s, %s", realPath.c_str(), strerror(errno));
+                break;
+            }
+            int totalWritten = 0;
+            while (totalWritten < request.buf_size) {
+                int len = write(fd, request.buf.data() + totalWritten, request.buf_size - totalWritten);
+                if (len < 0) {
+                    ALOGE("Failed to save data to %s", realPath.c_str());
+                    ret = -4;
+                    close(fd);
+                    break;
+                }
+                totalWritten += len;
+            }
+            memcpy(responseValue.data(), &totalWritten, sizeof(int));
+
+            responseValue[0] = ret;
+            response->id = request.id;
+            response->buf = responseValue;
+            response->buf_size = sizeof(int);
+            close(fd);
+            break;
+        }
+        case VendorStorageCmd::CMD_READ: {
+            int fd = open(realPath.c_str(), O_RDONLY);
+            if (fd < 0) {
+                ALOGE("Failed to open %s, %s", realPath.c_str(), strerror(errno));
+                response->id = request.id;
+                std::vector<uint8_t> responseValue(0);
+                response->buf = responseValue;
+                response->buf_size = 0;
+                break;
+            }
+            // 把返回值给调用者
+            int req_len = request.buf_size;
+            std::vector<uint8_t> responseValue(req_len);
+
+            int totalRead = 0;
+            while (totalRead < req_len) {
+                int size = read(fd, responseValue.data() + totalRead, req_len - totalRead);
+                if (size < 0) {
+                    ALOGE("Failed to read from %s, %s", realPath.c_str(), strerror(errno));
+                    ret = -2;
+                    close(fd);
+                    break;
+                }
+                if (size == 0) break; // EOF
+                totalRead += size;
+            }
+
+            if (totalRead >= 0) {
+                responseValue.resize(totalRead);
+                response->id = request.id;
+                response->buf = responseValue;
+                response->buf_size = totalRead;
+                ret = 0; // SUCCESS
+            }
+            close(fd);
             break;
         }
         default: break;
