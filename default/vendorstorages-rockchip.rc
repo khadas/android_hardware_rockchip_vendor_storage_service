@@ -7,4 +7,4 @@ service vendor.rockchip_aidl_vendorstorage /vendor/bin/hw/rockchip.aidl.vendorst
     oneshot
 
 on zygote-start
-    mkdir /data/vendor/vendorstorage 0750 root system encryption=Require
+    mkdir /data/vendor/vendorstorage 0770 root system encryption=Require

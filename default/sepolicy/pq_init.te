@@ -1,0 +1,2 @@
+allow pq_init vendor_storage_data_file:dir create_dir_perms;
+allow pq_init vendor_storage_data_file:file create_file_perms;

@@ -4,10 +4,12 @@ hal_attribute_service(hal_vendorstorage, hal_vendorstorage_service)
 binder_call(hal_vendorstorage_client, hal_vendorstorage_server)
 binder_call(hal_vendorstorage_server, hal_vendorstorage_client)
 hal_client_domain(system_app, hal_vendorstorage)
+hal_client_domain(mediaserver, hal_vendorstorage)
 
 neverallow {
     domain
     -system_app
+    -mediaserver
     -hwservicemanager
     -servicemanager
     -vndservicemanager
