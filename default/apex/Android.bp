@@ -24,7 +24,6 @@ apex {
     manifest: "apex_manifest.json",
     key: "com.rockchip.hardware.vendorstorages.key",
     file_contexts: "file_contexts",
-    use_vndk_as_stable: true,
     updatable: false,
     // Install the apex in /vendor/apex
     soc_specific: true,
